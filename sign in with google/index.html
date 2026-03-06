@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In with Google</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="signin-box">
+            <h1>Welcome</h1>
+            <p>Sign in with your Google Account</p>
+            
+            <!-- Google Sign-In Button -->
+            <div id="g_id_onload"
+                 data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                 data-callback="handleCredentialResponse">
+            </div>
+            <div class="g_id_signin" data-type="standard"></div>
+            
+            <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div>
+        </div>
+        
+        <div id="user-info" class="user-info hidden">
+            <h2>Logged In!</h2>
+            <p>User: <span id="user-name"></span></p>
+            <p>Email: <span id="user-email"></span></p>
+            
+            <button id="send-email-btn" onclick="sendWelcomeEmail()">Send Welcome Email</button>
+            <button id="go-to-hi-btn" onclick="goToHiPage()">Go to Hi Page</button>
+            <button id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
